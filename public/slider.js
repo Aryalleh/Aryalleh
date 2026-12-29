@@ -9,6 +9,7 @@ document.querySelectorAll('[data-slider]').forEach((root) => {
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Rect difference is signed, so this works in RTL and LTR.
     track.scrollBy({ left: slides[n].getBoundingClientRect().left - track.getBoundingClientRect().left, behavior: smooth ? 'smooth' : 'auto' });
+    mark(n);
   };
   const mark = (i) => { at = i; dots.forEach((d, n) => (n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))); };
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && mark(slides.indexOf(e.target))), { root: track, threshold: 0.6 });

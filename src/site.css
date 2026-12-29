@@ -19,26 +19,6 @@
   .card { @apply rounded-3xl rounded-ss-md bg-white p-6 ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/70; }
   .card h3 { @apply mt-4 text-lg font-bold text-ink; }
   .card p { @apply mt-2 text-sm leading-relaxed; }
-  .card-ink, .card-amber { @apply p-8; }
-  .card-ink { @apply bg-ink text-slate-300 ring-0; }
-  .card-amber { @apply bg-amber-500 text-ink ring-0; }
-  .card-ink h3, .card-amber h3 { @apply mt-10 text-2xl font-extrabold; }
-  .card-ink h3 { @apply text-white; }
-  .card-ink p, .card-amber p { @apply text-base leading-relaxed; }
-  .bar { @apply flex items-center gap-4; }
-  .bar::before { content: ''; @apply h-1.5 w-10 shrink-0 rounded-full bg-amber-500; }
-  .bar-ink::before { @apply bg-ink; }
-  .ticket { @apply relative rounded-3xl rounded-ss-md bg-white p-7 text-slate-600 sm:p-8; box-shadow: -14px 14px 0 #f59e0b; }
-  [dir="ltr"] .ticket { box-shadow: 14px 14px 0 #f59e0b; }
-  .feat { @apply relative flex flex-col gap-4 rounded-3xl rounded-ss-md bg-ink p-8 text-slate-300 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-300; }
-  .feat h3 a::after, .row h3 a::after { content: ''; @apply absolute inset-0; }
-  .feat h3 { @apply text-3xl font-extrabold text-white; }
-  .feat p { text-align: justify; @apply leading-relaxed; }
-  .row { @apply relative grid gap-x-8 gap-y-2 border-b border-slate-200 py-6 transition hover:bg-slate-50 md:grid-cols-12; }
-  .row h3 { @apply text-lg font-bold text-ink md:col-span-4; }
-  .row h3 span { @apply block text-sm font-normal text-slate-500; }
-  .row p { text-align: justify; @apply text-sm leading-relaxed md:col-span-7; }
-  .row svg { @apply hidden h-5 w-5 self-center justify-self-end text-amber-500 md:block; }
   .ico { @apply grid h-11 w-11 place-items-center rounded-2xl bg-amber-50 text-amber-500; }
   .ico svg { @apply h-5 w-5; }
   .proj { @apply relative rounded-2xl border border-slate-200 p-6 ps-7; }
@@ -50,47 +30,35 @@
   .proj h3 a::after { content: ''; @apply absolute inset-0; }
   .proj:hover { @apply border-slate-300 shadow-lg shadow-slate-200/70; }
   .more { @apply inline-block font-semibold text-ink underline decoration-amber-400 underline-offset-4; }
-  .just, .card p, .proj p, .txt, .faq-a { text-align: justify; hyphens: auto; }
-  .slides { @apply flex snap-x snap-mandatory overflow-x-auto rounded-3xl; scrollbar-width: none; }
+  .just, .card p, .proj p, .txt { @apply text-start sm:text-justify; hyphens: auto; }
+  .slides { scrollbar-width: none; }
   .slides::-webkit-scrollbar { display: none; }
-  .slides li { @apply w-full shrink-0 snap-start; }
-  .slides img { @apply aspect-square w-full object-cover; }
   .slide-nav[hidden] { display: none; }
-  .slide-btn { @apply grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-ink hover:border-ink; }
-  .slide-dot { @apply grid h-11 w-8 place-items-center; }
-  .slide-dot::before { content: ''; @apply h-2.5 w-2.5 rounded-full bg-slate-300; }
-  .slide-dot[aria-current]::before { @apply w-6 bg-amber-500; }
   .sec { @apply mt-12 text-2xl font-extrabold tracking-tight text-ink; }
   .txt { @apply mt-4 text-lg leading-loose; }
   .dot { @apply mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-amber-500; }
-  .dot-ink { @apply bg-ink; }
-  .st { @apply grid h-7 w-7 place-items-center rounded-full bg-slate-100 text-slate-500; }
-  .st.on { @apply bg-amber-500 text-ink; }
-  .opt { @apply cursor-pointer; }
-  .opt > div { @apply flex items-center gap-3 rounded-2xl border border-slate-200 p-4 text-sm font-semibold text-ink transition; }
-  .opt > div::before { content: ''; @apply h-4 w-4 shrink-0 rounded-full border-2 border-slate-300; }
-  .peer:checked + div { @apply border-amber-500 bg-amber-50; }
-  .peer:checked + div::before { @apply border-[5px] border-amber-500; }
-  .peer:focus-visible + div, .peer:focus-visible + span { @apply ring-2 ring-amber-400 ring-offset-2; }
-  .lbl { @apply text-sm font-semibold text-ink; }
-  .inp { @apply mt-2 w-full rounded-xl border border-slate-200 p-3 text-sm text-ink focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200; }
-  .seg { @apply block cursor-pointer rounded-lg py-2 text-center; }
-  .peer:checked + .seg { @apply bg-ink text-white; }
-  .pill { @apply block cursor-pointer rounded-full border border-slate-200 px-4 py-2; }
-  .peer:checked + .pill { @apply border-amber-500 bg-amber-50; }
-  .contact { @apply flex flex-col gap-1 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 transition hover:bg-white/10; }
-  .contact span { @apply text-xs font-bold uppercase tracking-[.18em] text-amber-400; }
-  .contact b { @apply text-lg font-semibold text-white; }
   [dir="rtl"] .flip { transform: scaleX(-1); }
-  .trust-seal img { @apply h-[90px] w-auto; }
 }
 @layer components {
-  .fact { @apply text-xs font-bold uppercase tracking-[.18em] text-amber-600; }
-  dd { @apply mt-1 font-medium text-ink; }
-  .faq { @apply rounded-2xl bg-white ring-1 ring-slate-200; }
-  .faq-q { @apply flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-ink; }
-  .faq-q::-webkit-details-marker { display: none; }
-  .faq-q::after { content: '+'; @apply text-xl font-normal text-amber-500; }
-  .faq[open] .faq-q::after { content: '−'; }
-  .faq-a { @apply px-5 pb-5 leading-relaxed; }
 }
+
+/* Home page, from the UX Pilot design */
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .h2 { @apply mt-4 text-3xl font-black leading-[1.45] text-ink sm:text-4xl sm:leading-[1.45]; }
+  .arrow { @apply h-4 w-4 shrink-0 rtl:-scale-x-100; }
+  .proj-row { @apply relative grid gap-x-8 gap-y-3 border-t border-slate-200 py-7 transition-colors hover:bg-slate-50 md:grid-cols-12 md:px-4; }
+  .faq { @apply border-b border-slate-200; }
+  .faq summary { @apply flex cursor-pointer list-none items-center justify-between gap-5 py-6 text-lg font-bold text-ink; }
+  .inp { @apply mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-ink focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200; }
+  .lbl { @apply text-sm font-semibold text-ink; }
+  .opt-box { @apply flex min-h-[4.5rem] items-center gap-3 rounded-2xl border border-slate-200 p-4 text-sm font-bold text-ink transition peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400; }
+  .opt-box > i { @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 not-italic; }
+}
+.peer:checked ~ .opt-box > i { background: #f59e0b; }
+.faq summary::-webkit-details-marker { display: none; }
+.hero-grid { background-image: radial-gradient(rgba(148,163,184,.18) 1px, transparent 1px); background-size: 28px 28px; }
+.stp[aria-current="step"] b { background: #0f172a; color: #fbbf24; }
+.stp[data-done] b { background: #f59e0b; color: #0f172a; }
+.stp[aria-current="step"] { color: #0f172a; }
+.pdot[aria-current] i { width: 1.75rem; background: #f59e0b; }

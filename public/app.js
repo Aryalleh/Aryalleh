@@ -44,7 +44,10 @@
 
   function show() {
     $$('.step').forEach((s) => s.classList.toggle('hidden', Number(s.dataset.step) !== step));
-    $$('#stepper .st').forEach((s, i) => s.classList.toggle('on', i + 1 <= step));
+    $$('#stepper .stp').forEach((s, i) => {
+      if (i + 1 === step) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+      s.toggleAttribute('data-done', i + 1 < step);
+    });
     $('#back').classList.toggle('invisible', step === 1);
     $('#nextTxt').textContent = step === 3 ? t('submit') : t('next');
   }

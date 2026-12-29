@@ -145,7 +145,7 @@ function render(lang) {
   }
   h = setPlaceholders(stripDataEn(h), lang);
   h = h.replace('{{SLIDER}}', () => sliderSection(lang));
-  h = h.replaceAll('{{BASE}}', base(lang)).replace('{{PROJECTS}}', () => projects.map((p) => card(p, lang)).join('\n'));
+  h = h.replaceAll('{{BASE}}', base(lang)).replace('{{PROJECTS}}', () => homeProjects(lang));
   return h.replace('{{JSONLD}}', () => jsonLd(lang, h));
 }
 
@@ -153,6 +153,18 @@ function render(lang) {
 const base = (lang) => (lang === 'fa' ? '' : '/en');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const card = (p, lang) => `        <article class="proj"><h3><a href="${base(lang)}/projects/${p.slug}/">${esc(p[lang].name)}</a> <span>— ${esc(p[lang].tag)}</span></h3><p>${esc(p[lang].desc)}</p></article>`;
+
+/** Home page: the first two projects large, the rest as a compact list. */
+function homeProjects(lang) {
+  const link = (p) => `<a href="${base(lang)}/projects/${p.slug}/">${esc(p[lang].name)}</a>`;
+  const arrow = '<svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  return `      <div class="mt-10 grid gap-5 md:grid-cols-2">
+${projects.slice(0, 2).map((p) => `        <article class="feat"><h3>${link(p)}</h3><b class="text-amber-400">${esc(p[lang].tag)}</b><p>${esc(p[lang].desc)}</p></article>`).join('\n')}
+      </div>
+      <div class="mt-8">
+${projects.slice(2).map((p) => `        <article class="row"><h3>${link(p)}<span>${esc(p[lang].tag)}</span></h3><p>${esc(p[lang].desc)}</p>${arrow}</article>`).join('\n')}
+      </div>`;
+}
 
 /** A page with the home page's head, header and footer around its own content. */
 function subpage(lang, home, { path, title, desc, main, graph, ogType = 'website' }) {
@@ -218,7 +230,7 @@ const h1 = (s) => `<h1 class="mt-4 text-4xl font-extrabold leading-[1.2] trackin
 const back = (href, label) => `<p class="text-sm"><a class="font-semibold hover:text-ink" href="${href}">${label}</a></p>`;
 const chips = (items) => `<ul class="mt-4 flex flex-wrap gap-2 text-sm font-semibold text-ink">${items.map((s) => `<li dir="ltr" class="rounded-full border border-slate-200 px-4 py-2">${esc(s)}</li>`).join('')}</ul>`;
 const list = (items) => `<ul class="just mt-4 space-y-3">${items.map((s) => `<li class="flex gap-3"><span class="dot"></span><span>${esc(s)}</span></li>`).join('')}</ul>`;
-const sec = (title, body) => (body ? `<h2 class="sec">${title}</h2>\n${body}` : '');
+const sec = (title, body) => (body ? `<h2 class="sec bar">${title}</h2>\n${body}` : '');
 const para = (s) => s && `<p class="txt">${esc(s)}</p>`;
 const btn = (href, label, dark) => `<a href="${href}" class="rounded-xl px-7 py-3.5 text-sm font-semibold ${dark ? 'bg-ink text-white hover:bg-slate-800' : 'border border-slate-200 text-ink hover:border-slate-300'}">${label}</a>`;
 
@@ -270,7 +282,7 @@ function slider(lang) {
 const sliderSection = (lang) => `  <!-- Photos -->
   <section id="photos" class="scroll-mt-24 bg-slate-50 py-20">
     <div class="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 sm:px-6 lg:px-10">
-      <h2 class="text-3xl font-extrabold tracking-tight text-ink">${lang === 'fa' ? 'عکس‌ها' : 'Photos'}</h2>
+      <h2 class="bar self-start text-3xl font-extrabold tracking-tight text-ink">${lang === 'fa' ? 'عکس‌ها' : 'Photos'}</h2>
       ${slider(lang)}
     </div>
   </section>`;

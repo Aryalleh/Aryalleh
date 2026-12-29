@@ -47,47 +47,45 @@
 <body class="bg-white font-sans text-slate-600 antialiased">
 
 <!-- Header -->
-<header class="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-white/10 bg-ink">
   <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
     <a href="#top" class="flex items-center gap-2.5">
-      <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink font-extrabold text-amber-400">A</span>
-      <span class="text-lg font-bold text-ink" data-en="Aryalleh">آریاله</span>
+      <span class="grid h-9 w-9 place-items-center rounded-xl rounded-ss-sm bg-amber-500 font-extrabold text-ink">A</span>
+      <span class="text-lg font-bold text-white" data-en="Aryalleh">آریاله</span>
     </a>
-    <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-600 md:flex">
-      <a href="#services" class="hover:text-ink" data-en="Services">خدمات</a>
-      <a href="#projects" class="hover:text-ink" data-en="Projects">نمونه‌کارها</a>
-      <a href="{{BASE}}/about/" class="hover:text-ink" data-en="About me">درباره من</a>
-      <a href="#faq" class="hover:text-ink" data-en="FAQ">پرسش‌های رایج</a>
-      <a href="#contact" class="hover:text-ink" data-en="Contact">تماس</a>
+    <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-300 md:flex">
+      <a href="#services" class="hover:text-white" data-en="Services">خدمات</a>
+      <a href="#projects" class="hover:text-white" data-en="Projects">نمونه‌کارها</a>
+      <a href="{{BASE}}/about/" class="hover:text-white" data-en="About me">درباره من</a>
+      <a href="#faq" class="hover:text-white" data-en="FAQ">پرسش‌های رایج</a>
+      <a href="#contact" class="hover:text-white" data-en="Contact">تماس</a>
     </nav>
     <div class="flex items-center gap-3">
-      <div id="langToggle" class="flex rounded-full border border-slate-200 p-1 text-xs font-semibold">
-<!--fa-->        <span class="rounded-full bg-ink px-3 py-1 text-white" aria-current="true">فا</span>
-        <a href="/en/" hreflang="en" lang="en" class="rounded-full px-3 py-1 hover:bg-slate-100">EN</a>
-<!--/fa--><!--en-->        <a href="/" hreflang="fa" lang="fa" class="rounded-full px-3 py-1 hover:bg-slate-100">فا</a>
-        <span class="rounded-full bg-ink px-3 py-1 text-white" aria-current="true">EN</span>
+      <div id="langToggle" class="flex rounded-full border border-white/20 p-1 text-xs font-semibold text-slate-300">
+<!--fa-->        <span class="rounded-full bg-white px-3 py-1 text-ink" aria-current="true">فا</span>
+        <a href="/en/" hreflang="en" lang="en" class="rounded-full px-3 py-1 hover:bg-white/10">EN</a>
+<!--/fa--><!--en-->        <a href="/" hreflang="fa" lang="fa" class="rounded-full px-3 py-1 hover:bg-white/10">فا</a>
+        <span class="rounded-full bg-white px-3 py-1 text-ink" aria-current="true">EN</span>
 <!--/en-->      </div>
-      <a href="#order" class="hidden rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 sm:inline-block" data-en="Start a project">ثبت سفارش</a>
+      <a href="#order" class="hidden rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-ink hover:bg-amber-400 sm:inline-block" data-en="Start a project">ثبت سفارش</a>
     </div>
   </div>
 </header>
 
 <main id="top">
   <!-- Hero -->
-  <section class="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-12 lg:px-10 lg:pt-20">
+  <section class="bg-ink text-slate-300">
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 sm:px-6 lg:grid-cols-12 lg:px-10 lg:pb-24 lg:pt-16">
     <div class="lg:col-span-7">
-      <span class="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-        <span data-en="Taking new projects">پذیرش پروژه جدید</span>
-      </span>
-      <h1 class="mt-5 text-4xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-5xl sm:leading-[1.2]" data-en="I'm Aryalleh, a full-stack &amp; serverless developer<span class='text-amber-500'>.</span>">من آریاله هستم؛ توسعه‌دهنده فول‌استک و سرورلس<span class="text-amber-500">.</span></h1>
+      <p class="flex items-center gap-3 text-sm font-semibold text-slate-300"><span data-en="Iran">ایران</span><span class="h-2 w-2 rounded-full bg-amber-500"></span><span class="w-28 border-t-2 border-dashed border-amber-500/70 sm:w-56"></span><span class="h-2.5 w-2.5 rounded-full border-2 border-amber-500"></span><span data-en="Germany">آلمان</span></p>
+      <h1 class="mt-7 text-4xl font-extrabold leading-[1.35] tracking-tight text-white sm:text-5xl sm:leading-[1.35] lg:text-6xl lg:leading-[1.35]" data-en="I'm <span class='text-amber-500'>Aryalleh</span>, a full-stack &amp; serverless developer">من <span class="text-amber-500">آریاله</span> هستم؛ توسعه‌دهنده فول‌استک و سرورلس</h1>
       <p class="just mt-6 max-w-2xl text-lg leading-relaxed" data-en="I design and build software, websites, Android apps, bots and smart systems for businesses in Iran and Europe — made to keep working on slow internet.">طراحی و توسعه نرم‌افزار، وب‌سایت، اپلیکیشن اندروید، ربات و سیستم‌های هوشمند برای کسب‌وکارها در ایران و اروپا؛ طراحی‌شده برای اینترنت کند.</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#order" class="inline-flex items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-white hover:bg-slate-800">
+        <a href="#order" class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-7 py-3.5 text-sm font-bold text-ink hover:bg-amber-400">
           <span data-en="Start a project">شروع پروژه</span>
           <svg class="h-4 w-4 flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#services" class="rounded-xl border border-slate-200 px-7 py-3.5 text-sm font-semibold text-ink hover:border-slate-300" data-en="See services">مشاهده خدمات</a>
+        <a href="#services" class="rounded-xl border border-white/25 px-7 py-3.5 text-sm font-semibold text-white hover:border-white/60" data-en="See services">مشاهده خدمات</a>
       </div>
       <ul class="mt-10 grid gap-4 text-sm sm:grid-cols-3">
         <li class="flex gap-2.5"><svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></svg><span data-en="Reply within 24 hours">پاسخ ظرف ۲۴ ساعت</span></li>
@@ -96,29 +94,28 @@
       </ul>
     </div>
     <div class="lg:col-span-5">
-      <div class="relative overflow-hidden rounded-3xl bg-ink p-8 text-white shadow-xl shadow-slate-300/50">
-        <div class="absolute inset-y-0 start-0 w-1.5 bg-amber-500"></div>
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-400" data-en="How it works">روند کار</p>
+      <div class="ticket">
+        <p class="border-b-2 border-dashed border-slate-200 pb-5 text-xl font-extrabold text-ink" data-en="Order in 3 steps">سفارش در ۳ قدم</p>
         <ol class="mt-6 space-y-6">
-          <li class="flex gap-4"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-500 text-sm font-bold text-ink" data-en="1">۱</span><div><h3 class="font-semibold" data-en="Send your request">درخواست را ثبت کنید</h3><p class="text-sm text-slate-300" data-en="The form takes about 3 minutes.">پر کردن فرم حدود ۳ دقیقه زمان می‌برد.</p></div></li>
-          <li class="flex gap-4"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-bold" data-en="2">۲</span><div><h3 class="font-semibold" data-en="Get a quote">پیشنهاد قیمت دریافت کنید</h3><p class="text-sm text-slate-300" data-en="By email or Telegram, within 24 hours.">از طریق ایمیل یا تلگرام، ظرف ۲۴ ساعت.</p></div></li>
-          <li class="flex gap-4"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-bold" data-en="3">۳</span><div><h3 class="font-semibold" data-en="Work begins">کار شروع می‌شود</h3><p class="text-sm text-slate-300" data-en="After you accept the quote and invoice.">پس از تأیید پیشنهاد و فاکتور.</p></div></li>
+          <li class="flex gap-4"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-amber-400" data-en="1">۱</span><div><h3 class="font-bold text-ink" data-en="Send your request">درخواست را ثبت کنید</h3><p class="text-sm text-slate-600" data-en="The form takes about 3 minutes.">پر کردن فرم حدود ۳ دقیقه زمان می‌برد.</p></div></li>
+          <li class="flex gap-4"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-amber-400" data-en="2">۲</span><div><h3 class="font-bold text-ink" data-en="Get a quote">پیشنهاد قیمت دریافت کنید</h3><p class="text-sm text-slate-600" data-en="By email or Telegram, within 24 hours.">از طریق ایمیل یا تلگرام، ظرف ۲۴ ساعت.</p></div></li>
+          <li class="flex gap-4"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-500 text-sm font-bold text-ink" data-en="3">۳</span><div><h3 class="font-bold text-ink" data-en="Work begins">کار شروع می‌شود</h3><p class="text-sm text-slate-600" data-en="After you accept the quote and invoice.">پس از تأیید پیشنهاد و فاکتور.</p></div></li>
         </ol>
       </div>
     </div>
+  </div>
   </section>
 
   <!-- Services -->
   <section id="services" class="scroll-mt-24 bg-slate-50 py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-      <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-600" data-en="Services">خدمات</p>
-      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink" data-en="Modern IT services for your business">خدمات نوین فناوری اطلاعات برای کسب‌وکار شما</h2>
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3 data-en="Websites &amp; web apps">وب‌سایت و اپلیکیشن وب</h3><p data-en="Fast, serverless web apps on Cloudflare — admin panels, booking, shops and dashboards.">اپلیکیشن‌های وب سریع و سرورلس روی کلادفلر — پنل مدیریت، رزرو، فروشگاه و داشبورد.</p></article>
-        <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><h3 data-en="Android apps">اپلیکیشن اندروید</h3><p data-en="Native Kotlin apps that work offline and on weak connections.">اپ‌های بومی با Kotlin که آفلاین و با اینترنت ضعیف هم کار می‌کنند.</p></article>
+      <h2 class="bar text-3xl font-extrabold tracking-tight text-ink" data-en="Modern IT services for your business">خدمات نوین فناوری اطلاعات برای کسب‌وکار شما</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        <article class="card card-ink"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3 data-en="Websites &amp; web apps">وب‌سایت و اپلیکیشن وب</h3><p data-en="Fast, serverless web apps on Cloudflare — admin panels, booking, shops and dashboards.">اپلیکیشن‌های وب سریع و سرورلس روی کلادفلر — پنل مدیریت، رزرو، فروشگاه و داشبورد.</p></article>
+        <article class="card card-amber"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><h3 data-en="Android apps">اپلیکیشن اندروید</h3><p data-en="Native Kotlin apps that work offline and on weak connections.">اپ‌های بومی با Kotlin که آفلاین و با اینترنت ضعیف هم کار می‌کنند.</p></article>
         <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01"/></svg></span><h3 data-en="Custom bots &amp; automation">ربات‌های اختصاصی و اتوماسیون</h3><p data-en="Telegram and Bale bots and automations that handle repetitive work and talk to your users.">ربات‌های تلگرام و بله و خودکارسازی فرآیندها برای کارهای تکراری و تعامل با کاربران.</p></article>
         <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 data-en="Smart attendance systems">سیستم‌های حضور و غیاب هوشمند</h3><p data-en="NFC/RFID card and face-recognition attendance, connected to the cloud with live reports.">حضور و غیاب با کارت NFC/RFID و تشخیص چهره، متصل به سرور ابری با گزارش‌گیری لحظه‌ای.</p></article>
-        <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3 data-en="E-invoicing (X-Rechnung)">فاکتور الکترونیکی (X-Rechnung)</h3><p data-en="Invoicing setup for freelancers and businesses — XRechnung/ZUGFeRD, PDF and archive.">راه‌اندازی سیستم فاکتور برای فریلنسرها و کسب‌وکارها — XRechnung/ZUGFeRD، PDF و بایگانی.</p></article>
+        <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3 data-en="E-invoicing (X-Rechnung)">فاکتور الکترونیکی (X-Rechnung)</h3><p data-en="Invoicing setup for freelancers and businesses — XRechnung/<wbr>ZUGFeRD, PDF and archive.">راه‌اندازی سیستم فاکتور برای فریلنسرها و کسب‌وکارها — XRechnung/<wbr>ZUGFeRD، PDF و بایگانی.</p></article>
         <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3 data-en="IT consulting, smart systems &amp; IoT">مشاوره IT، سیستم‌های هوشمند و IoT</h3><p data-en="Advice and AI/automation solutions, plus small IoT devices on Arduino and ESP8266.">مشاوره و راهکارهای مبتنی بر هوش مصنوعی و اتوماسیون، و دستگاه‌های IoT با Arduino و ESP8266.</p></article>
       </div>
     </div>
@@ -127,29 +124,25 @@
   <!-- Projects -->
   <section id="projects" class="scroll-mt-24 py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-      <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-600" data-en="Projects">نمونه‌کارها</p>
-      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink" data-en="Selected projects">پروژه‌های منتخب</h2>
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <h2 class="bar text-3xl font-extrabold tracking-tight text-ink" data-en="Selected projects">پروژه‌های منتخب</h2>
 {{PROJECTS}}
-      </div>
     </div>
   </section>
 
   <!-- Order -->
-  <section id="order" class="scroll-mt-24 bg-slate-50 py-20">
+  <section id="order" class="scroll-mt-24 bg-amber-500 py-20 text-ink">
     <div class="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
       <div class="lg:col-span-5 lg:pt-6">
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-600" data-en="Order">ثبت سفارش</p>
-        <h2 class="mt-2 text-4xl font-extrabold tracking-tight text-ink" data-en="Start a project<span class='text-amber-500'>.</span>">پروژه‌تان را شروع کنید<span class="text-amber-500">.</span></h2>
+        <h2 class="bar bar-ink text-4xl font-extrabold tracking-tight text-ink" data-en="Start a project">پروژه‌تان را شروع کنید</h2>
         <p class="mt-5 text-lg leading-relaxed" data-en="Tell us what you need. You'll get a clear quote — no obligation.">بگویید چه نیاز دارید. یک پیشنهاد قیمت شفاف و بدون تعهد دریافت می‌کنید.</p>
         <ul class="mt-8 space-y-4 text-sm">
-          <li class="flex gap-3"><span class="dot"></span><span data-en="Fill the form in about 3 minutes">فرم را در حدود ۳ دقیقه پر کنید</span></li>
-          <li class="flex gap-3"><span class="dot"></span><span data-en="Receive a clear, fixed quote">پیشنهاد قیمت شفاف دریافت کنید</span></li>
-          <li class="flex gap-3"><span class="dot"></span><span data-en="Talk in Persian, English or German">به فارسی، انگلیسی یا آلمانی گفت‌وگو کنید</span></li>
+          <li class="flex gap-3"><span class="dot dot-ink"></span><span data-en="Fill the form in about 3 minutes">فرم را در حدود ۳ دقیقه پر کنید</span></li>
+          <li class="flex gap-3"><span class="dot dot-ink"></span><span data-en="Receive a clear, fixed quote">پیشنهاد قیمت شفاف دریافت کنید</span></li>
+          <li class="flex gap-3"><span class="dot dot-ink"></span><span data-en="Talk in Persian, English or German">به فارسی، انگلیسی یا آلمانی گفت‌وگو کنید</span></li>
         </ul>
       </div>
 
-      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8 lg:col-span-7">
+      <div class="rounded-3xl rounded-ss-md bg-white p-6 text-slate-600 shadow-xl shadow-amber-900/20 sm:p-8 lg:col-span-7">
         <form id="orderForm" novalidate>
           <div id="stepper" class="mb-8 flex items-center gap-3 text-xs font-semibold">
             <div class="flex items-center gap-2"><span class="st" data-en="1">۱</span><span data-en="Service">سرویس</span></div><div class="h-px flex-1 bg-slate-200"></div>
@@ -235,8 +228,7 @@
   <section id="about" class="scroll-mt-24 py-20">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
       <div class="lg:col-span-7">
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-600" data-en="About me">درباره من</p>
-        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink" data-en="Hi, I'm Aryalleh 👋">سلام، من آریاله هستم 👋</h2>
+        <h2 class="bar text-3xl font-extrabold tracking-tight text-ink" data-en="Hi, I'm Aryalleh 👋">سلام، من آریاله هستم 👋</h2>
         <div class="just mt-6 space-y-5 text-lg leading-loose">
           <p data-en="I'm a full-stack and serverless developer. I live and work between Iran and Germany, and I speak Persian, English and German — so you can talk to me in whichever language is easiest for you.">من یک توسعه‌دهنده فول‌استک و سرورلس هستم. بین ایران و آلمان زندگی و کار می‌کنم و به فارسی، انگلیسی و آلمانی صحبت می‌کنم؛ پس می‌توانید به هر زبانی که راحت‌ترید با من حرف بزنید.</p>
           <p data-en="I build practical tools that run on almost nothing: serverless web apps on Cloudflare Workers, native Android apps in Kotlin, a mesh messenger in Go, and small IoT devices. Everything I make is designed to keep working on slow or filtered internet, because that's the internet many of my users actually have.">ابزارهای عملی می‌سازم که تقریباً با هیچ اجرا می‌شوند: اپ‌های وب سرورلس روی Cloudflare Workers، اپ‌های بومی اندروید با Kotlin، یک پیام‌رسان مش با Go و دستگاه‌های کوچک IoT. هر چیزی که می‌سازم طوری طراحی شده که با اینترنت کند یا فیلترشده هم کار کند؛ چون اینترنتِ واقعیِ بسیاری از کاربرانم همین است.</p>
@@ -244,7 +236,9 @@
         </div>
         <a href="{{BASE}}/about/" class="more mt-6" data-en="More about me">بیشتر درباره من</a>
       </div>
-      <aside class="self-start rounded-3xl bg-slate-50 p-7 ring-1 ring-slate-200 lg:col-span-5">
+      <aside class="self-start overflow-hidden rounded-3xl rounded-ss-md bg-slate-50 ring-1 ring-slate-200 lg:col-span-5">
+        <div class="flex items-center justify-between bg-ink px-7 py-5 text-white"><b class="text-lg" data-en="Aryalleh">آریاله</b><span dir="ltr" class="text-sm text-amber-400">aryalleh.ir</span></div>
+        <div class="p-7">
         <dl class="space-y-5 text-sm">
           <div><dt class="fact" data-en="Role">نقش</dt><dd data-en="Full-stack &amp; Serverless Developer">توسعه‌دهنده فول‌استک و سرورلس</dd></div>
           <div><dt class="fact" data-en="Based in">محل فعالیت</dt><dd data-en="Iran ⇄ Germany">ایران ⇄ آلمان</dd></div>
@@ -252,6 +246,7 @@
           <div><dt class="fact" data-en="Tech">فناوری‌ها</dt><dd dir="ltr" class="text-start">TypeScript · Node.js · Kotlin · Go · Python · Cloudflare Workers, D1, R2, Durable Objects · Hono · React · Tailwind · Arduino / ESP8266 · XRechnung / ZUGFeRD</dd></div>
           <div><dt class="fact" data-en="Find me">من را پیدا کنید</dt><dd class="flex flex-wrap gap-x-4 gap-y-1" dir="ltr"><a class="font-semibold text-ink underline decoration-amber-400 underline-offset-4" href="https://github.com/Aryalleh" rel="me noopener" target="_blank">GitHub</a><a class="font-semibold text-ink underline decoration-amber-400 underline-offset-4" href="https://t.me/Aryalleh_dev" rel="me noopener" target="_blank">Telegram</a></dd></div>
         </dl>
+        </div>
       </aside>
     </div>
   </section>
@@ -261,8 +256,7 @@
   <!-- FAQ -->
   <section id="faq" class="scroll-mt-24 py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-600" data-en="FAQ">پرسش‌های رایج</p>
-      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink" data-en="Frequently asked questions">سؤالات متداول</h2>
+      <h2 class="bar text-3xl font-extrabold tracking-tight text-ink" data-en="Frequently asked questions">سؤالات متداول</h2>
       <div class="mt-8 space-y-3">
         <details class="faq" open><summary class="faq-q" data-en="What services does Aryalleh offer?">آریاله چه خدماتی ارائه می‌دهد؟</summary><p class="faq-a" data-en="Websites and web apps, native Android apps, Telegram and Bale bots and automation, smart attendance systems (NFC/RFID and face recognition), e-invoicing setup (XRechnung/ZUGFeRD), IT consulting and small IoT devices.">طراحی سایت و اپلیکیشن وب، اپ بومی اندروید، ربات تلگرام و بله و اتوماسیون، سیستم حضور و غیاب هوشمند (NFC/RFID و تشخیص چهره)، راه‌اندازی فاکتور الکترونیکی (XRechnung/ZUGFeRD)، مشاوره فناوری اطلاعات و دستگاه‌های کوچک IoT.</p></details>
         <details class="faq"><summary class="faq-q" data-en="How much does a website or app cost?">هزینه طراحی سایت یا اپلیکیشن چقدر است؟</summary><p class="faq-a" data-en="It depends on the scope. Fill in the order form (about 3 minutes) and you'll get a clear, fixed quote within 24 hours — in Toman or Euro, with no obligation.">به اندازه و نیازهای پروژه بستگی دارد. فرم سفارش را پر کنید (حدود ۳ دقیقه) تا ظرف ۲۴ ساعت یک پیشنهاد قیمت شفاف و ثابت، به تومان یا یورو و بدون تعهد، دریافت کنید.</p></details>
@@ -277,7 +271,7 @@
   <!-- Contact -->
   <section id="contact" class="scroll-mt-24 py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-      <h2 class="mb-8 text-3xl font-extrabold tracking-tight text-ink" data-en="Get in touch">تماس با من</h2>
+      <h2 class="bar mb-8 text-3xl font-extrabold tracking-tight text-ink" data-en="Get in touch">تماس با من</h2>
       <div class="grid gap-5 rounded-3xl bg-ink p-8 text-white sm:grid-cols-3 sm:p-10">
         <a href="mailto:info@aryalleh.ir" class="contact"><span data-en="Email">ایمیل</span><b dir="ltr">info@aryalleh.ir</b></a>
         <a href="tel:+989130591762" class="contact"><span data-en="Phone">تلفن</span><b dir="ltr">0913 059 1762</b></a>

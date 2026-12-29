@@ -16,9 +16,29 @@
   html[lang="en"] body { font-family: 'Inter', 'Vazirmatn', sans-serif; }
 }
 @layer components {
-  .card { @apply rounded-3xl bg-white p-6 ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/70; }
+  .card { @apply rounded-3xl rounded-ss-md bg-white p-6 ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/70; }
   .card h3 { @apply mt-4 text-lg font-bold text-ink; }
   .card p { @apply mt-2 text-sm leading-relaxed; }
+  .card-ink, .card-amber { @apply p-8; }
+  .card-ink { @apply bg-ink text-slate-300 ring-0; }
+  .card-amber { @apply bg-amber-500 text-ink ring-0; }
+  .card-ink h3, .card-amber h3 { @apply mt-10 text-2xl font-extrabold; }
+  .card-ink h3 { @apply text-white; }
+  .card-ink p, .card-amber p { @apply text-base leading-relaxed; }
+  .bar { @apply flex items-center gap-4; }
+  .bar::before { content: ''; @apply h-1.5 w-10 shrink-0 rounded-full bg-amber-500; }
+  .bar-ink::before { @apply bg-ink; }
+  .ticket { @apply relative rounded-3xl rounded-ss-md bg-white p-7 text-slate-600 sm:p-8; box-shadow: -14px 14px 0 #f59e0b; }
+  [dir="ltr"] .ticket { box-shadow: 14px 14px 0 #f59e0b; }
+  .feat { @apply relative flex flex-col gap-4 rounded-3xl rounded-ss-md bg-ink p-8 text-slate-300 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-300; }
+  .feat h3 a::after, .row h3 a::after { content: ''; @apply absolute inset-0; }
+  .feat h3 { @apply text-3xl font-extrabold text-white; }
+  .feat p { text-align: justify; @apply leading-relaxed; }
+  .row { @apply relative grid gap-x-8 gap-y-2 border-b border-slate-200 py-6 transition hover:bg-slate-50 md:grid-cols-12; }
+  .row h3 { @apply text-lg font-bold text-ink md:col-span-4; }
+  .row h3 span { @apply block text-sm font-normal text-slate-500; }
+  .row p { text-align: justify; @apply text-sm leading-relaxed md:col-span-7; }
+  .row svg { @apply hidden h-5 w-5 self-center justify-self-end text-amber-500 md:block; }
   .ico { @apply grid h-11 w-11 place-items-center rounded-2xl bg-amber-50 text-amber-500; }
   .ico svg { @apply h-5 w-5; }
   .proj { @apply relative rounded-2xl border border-slate-200 p-6 ps-7; }
@@ -43,6 +63,7 @@
   .sec { @apply mt-12 text-2xl font-extrabold tracking-tight text-ink; }
   .txt { @apply mt-4 text-lg leading-loose; }
   .dot { @apply mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-amber-500; }
+  .dot-ink { @apply bg-ink; }
   .st { @apply grid h-7 w-7 place-items-center rounded-full bg-slate-100 text-slate-500; }
   .st.on { @apply bg-amber-500 text-ink; }
   .opt { @apply cursor-pointer; }

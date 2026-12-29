@@ -72,7 +72,7 @@ function identity(lang) {
     {
       '@type': 'Person', '@id': `${SITE}/#person`,
       name: 'Aryalleh', alternateName: 'آریاله', url: `${SITE}/about/`,
-      image: [`${SITE}/aryalleh.jpg`, `${SITE}/aryalleh-2.jpg`],
+      image: PHOTOS.map((p) => SITE + p.src),
       jobTitle: fa ? 'توسعه‌دهنده فول‌استک و سرورلس' : 'Full-stack & Serverless Developer',
       description: fa
         ? 'توسعه‌دهنده فول‌استک و سرورلس بین ایران و آلمان؛ سازنده اپ‌های وب روی Cloudflare، اپ اندروید با Kotlin، پیام‌رسان مش با Go و دستگاه‌های IoT که با اینترنت کند هم کار می‌کنند.'
@@ -144,6 +144,7 @@ function render(lang) {
       .replace('name="currency" value="EUR" class="peer sr-only"', 'name="currency" value="EUR" class="peer sr-only" checked');
   }
   h = setPlaceholders(stripDataEn(h), lang);
+  h = h.replace('{{SLIDER}}', () => sliderSection(lang));
   h = h.replaceAll('{{BASE}}', base(lang)).replace('{{PROJECTS}}', () => projects.map((p) => card(p, lang)).join('\n'));
   return h.replace('{{JSONLD}}', () => jsonLd(lang, h));
 }
@@ -208,7 +209,7 @@ ${header}
 ${main}
 </main>
 ${footer}
-</body>
+${main.includes('data-slider') ? '<script src="/slider.js" defer></script>\n' : ''}</body>
 </html>
 `;
 }
@@ -216,7 +217,7 @@ ${footer}
 const h1 = (s) => `<h1 class="mt-4 text-4xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-5xl sm:leading-[1.2]">${esc(s)}</h1>`;
 const back = (href, label) => `<p class="text-sm"><a class="font-semibold hover:text-ink" href="${href}">${label}</a></p>`;
 const chips = (items) => `<ul class="mt-4 flex flex-wrap gap-2 text-sm font-semibold text-ink">${items.map((s) => `<li dir="ltr" class="rounded-full border border-slate-200 px-4 py-2">${esc(s)}</li>`).join('')}</ul>`;
-const list = (items) => `<ul class="mt-4 space-y-3">${items.map((s) => `<li class="flex gap-3"><span class="dot"></span><span>${esc(s)}</span></li>`).join('')}</ul>`;
+const list = (items) => `<ul class="just mt-4 space-y-3">${items.map((s) => `<li class="flex gap-3"><span class="dot"></span><span>${esc(s)}</span></li>`).join('')}</ul>`;
 const sec = (title, body) => (body ? `<h2 class="sec">${title}</h2>\n${body}` : '');
 const para = (s) => s && `<p class="txt">${esc(s)}</p>`;
 const btn = (href, label, dark) => `<a href="${href}" class="rounded-xl px-7 py-3.5 text-sm font-semibold ${dark ? 'bg-ink text-white hover:bg-slate-800' : 'border border-slate-200 text-ink hover:border-slate-300'}">${label}</a>`;
@@ -249,25 +250,47 @@ function projectPage(p, lang, home) {
   });
 }
 
-const photo = (src, alt, attrs = '') => `<img src="${src}" width="640" height="640" alt="${alt}"${attrs} class="mt-10 aspect-square w-full max-w-md rounded-3xl object-cover">`;
+// Photos in the slider, in order. Add a file to public/ and a line here.
+const PHOTOS = [
+  { src: '/aryalleh.jpg', fa: 'آریاله، توسعه‌دهنده فول‌استک و سرورلس', en: 'Aryalleh, full-stack and serverless developer' },
+  { src: '/aryalleh-2.jpg', fa: 'آریاله با هدفون', en: 'Aryalleh wearing headphones' },
+];
+function slider(lang) {
+  const fa = lang === 'fa';
+  const arrow = (d) => `<svg class="h-5 w-5 flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="${d}"/></svg>`;
+  return `<div data-slider role="group" aria-roledescription="carousel" aria-label="${fa ? 'عکس‌های آریاله' : 'Photos of Aryalleh'}" class="w-full max-w-lg">
+  <ul class="slides" tabindex="0">${PHOTOS.map((p) => `<li><img src="${p.src}" width="640" height="640" loading="lazy" alt="${p[lang]}"></li>`).join('')}</ul>
+  <div class="slide-nav mt-4 flex items-center justify-between" hidden>
+    <button type="button" class="slide-btn" data-prev aria-label="${fa ? 'عکس قبلی' : 'Previous photo'}">${arrow('M19 12H5M11 6l-6 6 6 6')}</button>
+    <div class="flex">${PHOTOS.map((_, i) => `<button type="button" class="slide-dot" data-go aria-label="${fa ? `عکس ${(i + 1).toLocaleString('fa')}` : `Photo ${i + 1}`}"></button>`).join('')}</div>
+    <button type="button" class="slide-btn" data-next aria-label="${fa ? 'عکس بعدی' : 'Next photo'}">${arrow('M5 12h14M13 6l6 6-6 6')}</button>
+  </div>
+</div>`;
+}
+const sliderSection = (lang) => `  <!-- Photos -->
+  <section id="photos" class="scroll-mt-24 bg-slate-50 py-20">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 sm:px-6 lg:px-10">
+      <h2 class="text-3xl font-extrabold tracking-tight text-ink">${lang === 'fa' ? 'عکس‌ها' : 'Photos'}</h2>
+      ${slider(lang)}
+    </div>
+  </section>`;
 
 function aboutPage(lang, home) {
   const fa = lang === 'fa';
   const b = base(lang);
   // Bio and facts come from the home page's About section, so they stay in one place.
   const s = home.slice(home.indexOf('<section id="about"'), home.indexOf('</section>', home.indexOf('<section id="about"')));
-  const bio = s.match(/<div class="mt-6 space-y-5[^>]*>[\s\S]*?<\/div>/)[0];
+  const bio = s.match(/<div class="just mt-6 space-y-5[^>]*>[\s\S]*?<\/div>/)[0];
   const facts = s.match(/<dl[\s\S]*<\/dl>/)[0];
   const areas = home.slice(home.indexOf('<section id="services"'), home.indexOf('<section id="projects"'));
   const services = [...areas.matchAll(/<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)];
   const main = [
     back(`${b}/`, fa ? 'صفحه اصلی' : 'Home'), h1(fa ? 'درباره آریاله' : 'About Aryalleh'),
     `<p class="mt-3 text-xl text-slate-500">${fa ? 'توسعه‌دهنده فول‌استک و سرورلس، بین ایران و آلمان' : 'Full-stack &amp; serverless developer between Iran and Germany'}</p>`,
-    photo('/aryalleh.jpg', fa ? 'آریاله، توسعه‌دهنده فول‌استک و سرورلس' : 'Aryalleh, full-stack and serverless developer'),
+    `<div class="mt-10">${slider(lang)}</div>`,
     bio,
     `<div class="mt-10 rounded-3xl bg-slate-50 p-7 ring-1 ring-slate-200">${facts}</div>`,
     sec(fa ? 'حوزه‌های تخصصی' : 'What I do', `<ul class="mt-4 space-y-4">${services.map(([, t, d]) => `<li class="flex gap-3"><span class="dot"></span><span><b class="text-ink">${t}</b><br>${d}</span></li>`).join('')}</ul>`),
-    photo('/aryalleh-2.jpg', fa ? 'آریاله با هدفون' : 'Aryalleh wearing headphones', ' loading="lazy"'),
     sec(fa ? 'پروژه‌ها' : 'Projects', `<div class="mt-6 grid gap-5 md:grid-cols-2">\n${projects.map((p) => card(p, lang)).join('\n')}\n</div>`),
     sec(fa ? 'تماس و پروفایل‌های رسمی' : 'Contact and official profiles', `<ul class="mt-4 space-y-3">
 <li>GitHub: <a class="more" dir="ltr" rel="me noopener" href="https://github.com/Aryalleh">github.com/Aryalleh</a></li>

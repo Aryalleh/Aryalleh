@@ -81,7 +81,7 @@
         <span data-en="Taking new projects">پذیرش پروژه جدید</span>
       </span>
       <h1 class="mt-5 text-4xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-5xl sm:leading-[1.2]" data-en="I'm Aryalleh, a full-stack &amp; serverless developer<span class='text-amber-500'>.</span>">من آریاله هستم؛ توسعه‌دهنده فول‌استک و سرورلس<span class="text-amber-500">.</span></h1>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed" data-en="I design and build software, websites, Android apps, bots and smart systems for businesses in Iran and Europe — made to keep working on slow internet.">طراحی و توسعه نرم‌افزار، وب‌سایت، اپلیکیشن اندروید، ربات و سیستم‌های هوشمند برای کسب‌وکارها در ایران و اروپا؛ طراحی‌شده برای اینترنت کند.</p>
+      <p class="just mt-6 max-w-2xl text-lg leading-relaxed" data-en="I design and build software, websites, Android apps, bots and smart systems for businesses in Iran and Europe — made to keep working on slow internet.">طراحی و توسعه نرم‌افزار، وب‌سایت، اپلیکیشن اندروید، ربات و سیستم‌های هوشمند برای کسب‌وکارها در ایران و اروپا؛ طراحی‌شده برای اینترنت کند.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="#order" class="inline-flex items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-white hover:bg-slate-800">
           <span data-en="Start a project">شروع پروژه</span>
@@ -237,7 +237,7 @@
       <div class="lg:col-span-7">
         <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-600" data-en="About me">درباره من</p>
         <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink" data-en="Hi, I'm Aryalleh 👋">سلام، من آریاله هستم 👋</h2>
-        <div class="mt-6 space-y-5 text-lg leading-loose">
+        <div class="just mt-6 space-y-5 text-lg leading-loose">
           <p data-en="I'm a full-stack and serverless developer. I live and work between Iran and Germany, and I speak Persian, English and German — so you can talk to me in whichever language is easiest for you.">من یک توسعه‌دهنده فول‌استک و سرورلس هستم. بین ایران و آلمان زندگی و کار می‌کنم و به فارسی، انگلیسی و آلمانی صحبت می‌کنم؛ پس می‌توانید به هر زبانی که راحت‌ترید با من حرف بزنید.</p>
           <p data-en="I build practical tools that run on almost nothing: serverless web apps on Cloudflare Workers, native Android apps in Kotlin, a mesh messenger in Go, and small IoT devices. Everything I make is designed to keep working on slow or filtered internet, because that's the internet many of my users actually have.">ابزارهای عملی می‌سازم که تقریباً با هیچ اجرا می‌شوند: اپ‌های وب سرورلس روی Cloudflare Workers، اپ‌های بومی اندروید با Kotlin، یک پیام‌رسان مش با Go و دستگاه‌های کوچک IoT. هر چیزی که می‌سازم طوری طراحی شده که با اینترنت کند یا فیلترشده هم کار کند؛ چون اینترنتِ واقعیِ بسیاری از کاربرانم همین است.</p>
           <p data-en="When you work with me, you talk directly to the person who writes your code — no middlemen. My goal is simple: help small businesses in Iran and beyond go digital with software that meets international standards.">وقتی با من کار می‌کنید، مستقیم با کسی صحبت می‌کنید که کد شما را می‌نویسد — بدون واسطه. هدفم ساده است: کمک به کسب‌وکارهای کوچک در ایران و فراتر از آن تا با نرم‌افزاری در سطح استانداردهای بین‌المللی دیجیتال شوند.</p>
@@ -245,7 +245,6 @@
         <a href="{{BASE}}/about/" class="more mt-6" data-en="More about me">بیشتر درباره من</a>
       </div>
       <aside class="self-start rounded-3xl bg-slate-50 p-7 ring-1 ring-slate-200 lg:col-span-5">
-        <!--fa--><img src="/aryalleh.jpg" width="640" height="640" loading="lazy" alt="آریاله، توسعه‌دهنده فول‌استک و سرورلس" class="mb-7 aspect-square w-full rounded-2xl object-cover"><!--/fa--><!--en--><img src="/aryalleh.jpg" width="640" height="640" loading="lazy" alt="Aryalleh, full-stack and serverless developer" class="mb-7 aspect-square w-full rounded-2xl object-cover"><!--/en-->
         <dl class="space-y-5 text-sm">
           <div><dt class="fact" data-en="Role">نقش</dt><dd data-en="Full-stack &amp; Serverless Developer">توسعه‌دهنده فول‌استک و سرورلس</dd></div>
           <div><dt class="fact" data-en="Based in">محل فعالیت</dt><dd data-en="Iran ⇄ Germany">ایران ⇄ آلمان</dd></div>
@@ -257,8 +256,10 @@
     </div>
   </section>
 
+{{SLIDER}}
+
   <!-- FAQ -->
-  <section id="faq" class="scroll-mt-24 bg-slate-50 py-20">
+  <section id="faq" class="scroll-mt-24 py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
       <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-600" data-en="FAQ">پرسش‌های رایج</p>
       <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink" data-en="Frequently asked questions">سؤالات متداول</h2>
@@ -297,5 +298,6 @@
 </footer>
 
 <script src="/app.js" defer></script>
+<script src="/slider.js" defer></script>
 </body>
 </html>

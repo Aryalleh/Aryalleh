@@ -30,6 +30,16 @@
   .proj h3 a::after { content: ''; @apply absolute inset-0; }
   .proj:hover { @apply border-slate-300 shadow-lg shadow-slate-200/70; }
   .more { @apply inline-block font-semibold text-ink underline decoration-amber-400 underline-offset-4; }
+  .just, .card p, .proj p, .txt, .faq-a { text-align: justify; hyphens: auto; }
+  .slides { @apply flex snap-x snap-mandatory overflow-x-auto rounded-3xl; scrollbar-width: none; }
+  .slides::-webkit-scrollbar { display: none; }
+  .slides li { @apply w-full shrink-0 snap-start; }
+  .slides img { @apply aspect-square w-full object-cover; }
+  .slide-nav[hidden] { display: none; }
+  .slide-btn { @apply grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white text-ink hover:border-ink; }
+  .slide-dot { @apply grid h-11 w-8 place-items-center; }
+  .slide-dot::before { content: ''; @apply h-2.5 w-2.5 rounded-full bg-slate-300; }
+  .slide-dot[aria-current]::before { @apply w-6 bg-amber-500; }
   .sec { @apply mt-12 text-2xl font-extrabold tracking-tight text-ink; }
   .txt { @apply mt-4 text-lg leading-loose; }
   .dot { @apply mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-amber-500; }

@@ -107,7 +107,12 @@ function identity(lang) {
   ];
 }
 
-const ld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+// One script block per node, Person and WebSite first, so simple schema checkers find them too.
+const ld = (nodes) => [...nodes]
+  .sort((x, y) => rank(x) - rank(y))
+  .map((n) => JSON.stringify({ '@context': 'https://schema.org', ...n }).replace(/</g, '\\u003c'))
+  .join('</script>\n<script type="application/ld+json">');
+const rank = (n) => ({ Person: 0, WebSite: 1 })[n['@type']] ?? 2;
 
 function jsonLd(lang, html) {
   const url = lang === 'fa' ? `${SITE}/` : `${SITE}/en/`;

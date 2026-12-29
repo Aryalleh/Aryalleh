@@ -5,7 +5,8 @@
 // plus JSON-LD, robots.txt, sitemap.xml, llms.txt, humans.txt and 404.html.
 // Source of truth: src/template.html (Persian in the markup, English in data-en="…",
 // language-only blocks in <!--fa-->…<!--/fa--> and <!--en-->…<!--/en-->).
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { projects } from './src/projects.mjs';
 import { art } from './src/art.mjs';
 
@@ -435,3 +436,10 @@ for (const [n, h] of pages.flatMap(([p, f, e]) => [[`fa ${p}`, f], [`en ${p}`, e
   if (!h.includes('trustseal.enamad.ir/?id=636854&amp;Code=81156KGiB20FeUeUw8YGewef4BJyrDh5')) throw new Error(`enamad seal missing in ${n}`);
 }
 console.log(`built dist/ (${pages.length} pages x fa + en), faq items:`, faqs(fa).length, faqs(en).length);
+
+// Browsers keep css/js for hours: tie each link to the file's content so a deploy shows at once.
+const versions = Object.fromEntries(['site.css', 'app.js', 'slider.js'].map((f) => [f, createHash('sha256').update(readFileSync(`dist/${f}`)).digest('hex').slice(0, 10)]));
+for (const f of readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'))) {
+  const h = readFileSync(`dist/${f}`, 'utf8');
+  writeFileSync(`dist/${f}`, h.replace(/(href|src)="\/(site\.css|app\.js|slider\.js)"/g, (_, a, n) => `${a}="/${n}?v=${versions[n]}"`));
+}

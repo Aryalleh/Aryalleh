@@ -72,7 +72,7 @@ function identity(lang) {
     {
       '@type': 'Person', '@id': `${SITE}/#person`,
       name: 'Aryalleh', alternateName: 'آریاله', url: `${SITE}/about/`,
-      image: `${SITE}/apple-touch-icon.png`,
+      image: [`${SITE}/aryalleh.jpg`, `${SITE}/aryalleh-2.jpg`],
       jobTitle: fa ? 'توسعه‌دهنده فول‌استک و سرورلس' : 'Full-stack & Serverless Developer',
       description: fa
         ? 'توسعه‌دهنده فول‌استک و سرورلس بین ایران و آلمان؛ سازنده اپ‌های وب روی Cloudflare، اپ اندروید با Kotlin، پیام‌رسان مش با Go و دستگاه‌های IoT که با اینترنت کند هم کار می‌کنند.'
@@ -249,6 +249,8 @@ function projectPage(p, lang, home) {
   });
 }
 
+const photo = (src, alt, attrs = '') => `<img src="${src}" width="640" height="640" alt="${alt}"${attrs} class="mt-10 aspect-square w-full max-w-md rounded-3xl object-cover">`;
+
 function aboutPage(lang, home) {
   const fa = lang === 'fa';
   const b = base(lang);
@@ -261,9 +263,11 @@ function aboutPage(lang, home) {
   const main = [
     back(`${b}/`, fa ? 'صفحه اصلی' : 'Home'), h1(fa ? 'درباره آریاله' : 'About Aryalleh'),
     `<p class="mt-3 text-xl text-slate-500">${fa ? 'توسعه‌دهنده فول‌استک و سرورلس، بین ایران و آلمان' : 'Full-stack &amp; serverless developer between Iran and Germany'}</p>`,
+    photo('/aryalleh.jpg', fa ? 'آریاله، توسعه‌دهنده فول‌استک و سرورلس' : 'Aryalleh, full-stack and serverless developer'),
     bio,
     `<div class="mt-10 rounded-3xl bg-slate-50 p-7 ring-1 ring-slate-200">${facts}</div>`,
     sec(fa ? 'حوزه‌های تخصصی' : 'What I do', `<ul class="mt-4 space-y-4">${services.map(([, t, d]) => `<li class="flex gap-3"><span class="dot"></span><span><b class="text-ink">${t}</b><br>${d}</span></li>`).join('')}</ul>`),
+    photo('/aryalleh-2.jpg', fa ? 'آریاله با هدفون' : 'Aryalleh wearing headphones', ' loading="lazy"'),
     sec(fa ? 'پروژه‌ها' : 'Projects', `<div class="mt-6 grid gap-5 md:grid-cols-2">\n${projects.map((p) => card(p, lang)).join('\n')}\n</div>`),
     sec(fa ? 'تماس و پروفایل‌های رسمی' : 'Contact and official profiles', `<ul class="mt-4 space-y-3">
 <li>GitHub: <a class="more" dir="ltr" rel="me noopener" href="https://github.com/Aryalleh">github.com/Aryalleh</a></li>
